@@ -1,0 +1,25 @@
+experiment_name: mlgcn_light_shapenet_run_01
+seed: 42
+
+# References
+model_config: configs/models/mlgcn_light.yaml # Use the LIGHT variant (64-64-128 channels)
+dataset_config: configs/datasets/shapenet.yaml
+
+# Overwrite model config for segmentation task
+model_overrides:
+  task: segmentation
+  num_classes: 50
+  dropout: 0.2 # Lower dropout for segmentation often helps
+
+training:
+  batch_size: 16
+  epochs: 50
+  learning_rate: 0.002
+  weight_decay: 1e-4
+  optimizer: adam
+  grad_accum_steps: 1
+  
+checkpoints:
+  save_dir: experiments/checkpoints
+  save_best: true
+  save_interval: 5

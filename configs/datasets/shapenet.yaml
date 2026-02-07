@@ -1,0 +1,5 @@
+name: shapenet_part
+data_dir: data/ShapeNet
+num_points: 2048
+num_classes: 50
+num_workers: 4

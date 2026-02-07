@@ -1,0 +1,14 @@
+name: mlgcn
+variant: lighter
+
+# Network Architecture Hyperparameters
+k: 20
+in_channels: 3
+dropout: 0.5
+emb_dims: 512          # Reduced from 1024
+
+# Lighter Architecture: Fewer channels in GNN blocks
+blocks:
+  - channels: 32       # Reduced from 64
+  - channels: 32       # Reduced from 64
+  - channels: 64       # Reduced from 128

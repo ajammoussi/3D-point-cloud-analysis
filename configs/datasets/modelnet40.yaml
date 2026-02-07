@@ -1,0 +1,5 @@
+name: modelnet40
+data_dir: data/ModelNet40  # Standard HDF5 folder name
+num_points: 1024       # Sampling 1024 points is sufficient and faster
+num_classes: 40
+num_workers: 4         # Adjust based on CPU cores

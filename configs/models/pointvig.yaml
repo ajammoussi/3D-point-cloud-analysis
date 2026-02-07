@@ -1,0 +1,17 @@
+name: pointvig
+variant: light
+
+in_channels: 3
+stem_dim: 64
+k: 20
+emb_dims: 1024
+dropout: 0.5
+
+# Progressive Dilation
+dilations: [1, 2, 4, 8]
+
+blocks:
+  - channels: 64
+  - channels: 64
+  - channels: 128
+  - channels: 256

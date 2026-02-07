@@ -1,0 +1,14 @@
+name: mlgcn
+variant: light
+
+# Network Architecture Hyperparameters
+k: 20                  # Number of neighbors in KNN
+in_channels: 3         # XYZ coordinates
+dropout: 0.5
+emb_dims: 1024         # Global embedding size
+
+# Specific layer configurations
+blocks:
+  - channels: 64
+  - channels: 64
+  - channels: 128

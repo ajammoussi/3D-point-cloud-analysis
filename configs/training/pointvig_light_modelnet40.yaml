@@ -1,0 +1,20 @@
+experiment_name: pointvig_light_modelnet40
+seed: 42
+
+# References
+model_config: configs/models/pointvig.yaml
+dataset_config: configs/datasets/modelnet40.yaml
+
+training:
+  batch_size: 32       # Standard for 6GB+ VRAM
+  epochs: 100          # Convergence is usually fast
+  learning_rate: 0.001
+  optimizer: adam
+  weight_decay: 1e-4
+  scheduler: cosine
+  grad_accum_steps: 1
+
+checkpoints:
+  save_dir: experiments/checkpoints
+  save_best: true
+  save_interval: 10

@@ -1,0 +1,25 @@
+experiment_name: pointvig_light_shapenet
+seed: 42
+
+# References
+model_config: configs/models/pointvig.yaml
+dataset_config: configs/datasets/shapenet.yaml
+
+# Overrides for Segmentation
+model_overrides:
+  task: segmentation
+  num_classes: 50
+  dropout: 0.2         # Lower dropout often helps segmentation
+
+training:
+  batch_size: 16
+  epochs: 50           # Segmentation requires fewer epochs per sample count usually
+  learning_rate: 0.002
+  weight_decay: 1e-4
+  optimizer: adam
+  grad_accum_steps: 1
+
+checkpoints:
+  save_dir: experiments/checkpoints
+  save_best: true
+  save_interval: 5

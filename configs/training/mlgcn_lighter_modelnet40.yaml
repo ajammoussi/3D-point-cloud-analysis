@@ -1,0 +1,19 @@
+experiment_name: mlgcn_lighter_run_01
+seed: 42
+
+# References
+model_config: configs/models/mlgcn_lighter.yaml
+dataset_config: configs/datasets/modelnet40.yaml
+
+training:
+  batch_size: 32
+  epochs: 100
+  learning_rate: 0.001
+  weight_decay: 1e-4
+  optimizer: adam
+  grad_accum_steps: 1
+
+checkpoints:
+  save_dir: experiments/checkpoints
+  save_best: true
+  save_interval: 10

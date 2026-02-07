@@ -1,0 +1,21 @@
+experiment_name: mlgcn_light_run_01
+seed: 42
+
+# References to other config files
+model_config: configs/models/mlgcn_light.yaml
+dataset_config: configs/datasets/modelnet40.yaml
+
+training:
+  batch_size: 32       # 32 is safe with AMP + Grad Accumulation on 6GB VRAM
+  epochs: 100          # ModelNet40 converges quickly
+  learning_rate: 0.001
+  optimizer: adam
+  weight_decay: 1e-4
+  scheduler: cosine    # Cosine Annealing
+  grad_accum_steps: 1  # Increase to 2 if you hit OOM errors
+  
+checkpoints:
+  save_dir: experiments/checkpoints
+  save_best: true
+  save_interval: 10
+  

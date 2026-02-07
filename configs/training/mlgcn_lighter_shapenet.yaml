@@ -1,0 +1,21 @@
+experiment_name: mlgcn_lighter_shapenet_run_01
+seed: 42
+model_config: configs/models/mlgcn_lighter.yaml
+dataset_config: configs/datasets/shapenet.yaml
+
+# Overwrite model config for segmentation task
+model_overrides:
+  task: segmentation
+  num_classes: 50
+
+training:
+  batch_size: 16
+  epochs: 50 # Segmentation takes longer
+  learning_rate: 0.002
+  weight_decay: 1e-4
+  optimizer: adam
+
+checkpoints:
+  save_dir: experiments/checkpoints
+  save_best: true
+  save_interval: 5
