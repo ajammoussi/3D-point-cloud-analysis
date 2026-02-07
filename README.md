@@ -15,8 +15,8 @@ A modular, efficient framework for 3D point cloud classification and segmentatio
    - Light-MLGCN: 1.2M parameters, 1.3 GFLOPs
    - Lighter-MLGCN: 0.3M parameters, 0.2 GFLOPs
    
-2. **DGCNN** (Dynamic Graph CNN) - Coming soon
-3. **PointViG** - Coming soon
+2. **PointViG** (Vision GNN for Point Clouds)
+   - 2.5M parameters, 9.6 GFLOPs
 
 ## Project Structure
 
@@ -28,7 +28,7 @@ A modular, efficient framework for 3D point cloud classification and segmentatio
 ├── src/
 │   ├── models/             # Model implementations
 │   ├── datasets/           # Dataset loaders
-│   ├── layers/             # Reusable layers (GNN, EdgeConv, etc.)
+│   ├── layers/             # Reusable layers (e.g., graph convolutions)
 │   ├── utils/              # Utilities (metrics, visualization, etc.)
 │   └── training/           # Training logic
 ├── scripts/                # Training and evaluation scripts
