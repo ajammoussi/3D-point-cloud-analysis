@@ -124,8 +124,9 @@ Designed for RTX 4050 (6GB VRAM):
 
 | Model | Params | FLOPs | Accuracy | GPU Memory | Training Time |
 |-------|--------|-------|----------|------------|---------------|
-| Light-MLGCN | 1.2M | 1.3G | 90.7% | 4.5GB | ~1.5 hours |
-| Lighter-MLGCN | 0.3M | 0.2G | 88.6% | 1.0GB | ~45 min |
+| Light-MLGCN | 1.48M | 1.61G | 85.09% | 4.5GB | ~2.1 hours |
+| Lighter-MLGCN | 0.74M | 0.42G | 85.05% | 1.0GB | ~1.8 hours |
+| PointViG | 2.41M | 9.60G | 84.64% | 6GB (OOM) | ~3.0 hours |
 
 *Benchmarks on RTX 4050 with batch_size=16, mixed precision enabled*
 
@@ -140,75 +141,18 @@ Designed for RTX 4050 (6GB VRAM):
   pages={1439340},
   year={2024}
 }
+
+@article{zhang2023pointvig,
+  title={PointViG: A Vision GNN for 3D Point Cloud Analysis},
+  author={Zhang, Yujie and Li, Yujun and Sun, Mingming and Zhang, Rui and Qian, Yulei and Fu, Yun},
+  journal={arXiv preprint arXiv:2306.17180},
+  year={2023}
+}
 ```
-
-## License
-
-MIT License
-
----
 
 ## 📚 Documentation
 
-- **[USAGE_GUIDE.md](USAGE_GUIDE.md)** - Detailed comparison of scripts vs notebooks with examples
+- **[Usage Guide](USAGE_GUIDE.md)** - Detailed comparison of scripts vs notebooks with examples
 - **[Project Structure](project_structure.md)** - Overview of codebase organization
 - **Configuration Files** - See `configs/` directory for all model, dataset, and training configs
-
-## 🛠️ Utilities
-
-### Validation Script
-Check if your environment is properly set up:
-```bash
-python validate_setup.py
-```
-
-### Quick Start Script
-Simplified interface for common tasks:
-```bash
-python run_experiments.py --list              # Show all options
-python run_experiments.py --task train --model mlgcn_light --dataset modelnet40
-```
-
-### Individual Scripts
-For more control:
-```bash
-python scripts/train.py --config <config_path>
-python scripts/evaluate.py --config <config_path> --checkpoint <checkpoint_path>
-python scripts/visualize.py --plot_training --experiment <experiment_dir>
-```
-
-## 🐛 Troubleshooting
-
-### PyTorch Import Errors (Windows)
-If you see `OSError: Error loading fbgemm.dll`:
-```bash
-# Reinstall PyTorch
-pip uninstall torch torchvision
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
-
-# Or install Visual C++ Redistributables from Microsoft
-```
-
-### CUDA Out of Memory
-- Reduce `batch_size` in training configs (e.g., 16 → 8)
-- Reduce `num_points` in dataset configs (e.g., 1024 → 512)
-- Use Lighter-MLGCN variant instead of Light-MLGCN
-
-### Module Not Found in Notebooks
-Add this at the top of your notebook:
-```python
-import sys
-import os
-sys.path.append(os.path.abspath('..'))
-```
-
----
-
-## 🎯 Recommended Workflow
-
-1. **Start Here**: Run `python validate_setup.py` to check your installation
-2. **Learn**: Open `notebooks/Light_MLGCN.ipynb` and run cells interactively
-3. **Experiment**: Modify configs in `configs/training/`, run notebooks to test
-4. **Production**: Use `python run_experiments.py` for full training runs
-5. **Analyze**: Use notebooks or `scripts/visualize.py` to examine results
-
+- **[Model Rationale](model_rationale.md)** - Design choices behind MLGCN and PointViG

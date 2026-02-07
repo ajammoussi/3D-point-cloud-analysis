@@ -29,6 +29,7 @@ tqdm>=4.65.0
 einops>=0.6.1
 plyfile>=0.9
 wget>=3.2.0
+thop>=0.0.2
 
 # Development (optional)
 pytest>=7.3.0

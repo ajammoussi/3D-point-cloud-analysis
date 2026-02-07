@@ -4,7 +4,10 @@
 3d-pointcloud-analysis/
 │
 ├── README.md                           # Main project documentation
+├── USAGE_GUIDE.md                      # Detailed usage guide
+├── model_rationale.md                  # Explanation of model choices
 ├── requirements.txt                    # Python dependencies
+├── run_experiments.py                  # Main experiment runner CLI
 ├── setup.py                           # Package setup (optional)
 │
 ├── configs/                           # Configuration files (YAML)
@@ -23,7 +26,9 @@
 │       ├── mlgcn_light_modelnet40.yaml        # Complete training config
 │       ├── mlgcn_lighter_modelnet40.yaml      # Faster variant
 │       ├── mlgcn_light_shapenet.yaml          # Segmentation config
-│       └── ...
+│       ├── mlgcn_lighter_shapenet.yaml        # Faster segmentation
+│       ├── pointvig_light_modelnet40.yaml     # PointViG classification
+│       └── pointvig_light_shapenet.yaml       # PointViG segmentation
 │
 ├── src/                               # Source code
 │   ├── __init__.py
@@ -31,8 +36,9 @@
 │   ├── models/                        # Model implementations
 │   │   ├── __init__.py
 │   │   ├── mlgcn.py                  # MLGCN implementation
-│   │   ├── dgcnn.py                  # DGCNN (future)
-│   │   └── PointViG.py              # PointViG
+│   │   ├── dgcnn.py                  # DGCNN
+│   │   ├── pointnet2.py              # PointNet++
+│   │   └── PointViG.py               # PointViG
 │   │
 │   ├── layers/                        # Reusable layers
 │   │   ├── __init__.py
@@ -55,15 +61,15 @@
 │   └── utils/                         # Utility functions
 │       ├── __init__.py
 │       ├── logging.py                # Logging utilities
-│       ├── metrics.py                # Evaluation metrics (future)
-│       ├── visualization.py          # Visualization tools (future)
-│       └── logging.py                # Logging utilities (future)
+│       ├── metrics.py                # Evaluation metrics
+│       ├── visualization.py          # Visualization tools
+│       └── model_stats.py            # FLOPs and parameter counting
 │
 ├── scripts/                           # Executable scripts
 │   ├── train.py                      # Main training script
 │   ├── evaluate.py                   # Evaluation script
 │   ├── download_data.py              # Data download script
-│   └── visualize.py                  # Visualization script (future)
+│   └── visualize.py                  # Visualization script
 │
 ├── data/                              # Data directory (gitignored)
 │   ├── modelnet40/
