@@ -130,6 +130,37 @@ Designed for RTX 4050 (6GB VRAM):
 
 *Benchmarks on RTX 4050 with batch_size=16, mixed precision enabled*
 
+## Sample Results
+
+Below are sample inference visualizations produced by the models. Drop your images into `assets/showcase` using the filenames suggested in `assets/showcase/README.md` and they will appear here.
+
+<!-- Classification row: two images side-by-side -->
+<div style="display:flex; gap:16px; flex-wrap:wrap; align-items:flex-start;">
+  <div style="flex:1; min-width:260px; text-align:center;">
+    <h4 style="margin-bottom:6px;">Classification</h4>
+    <img src="assets/showcase/classification_1.png" alt="Classification example 1" style="max-width:100%; height:auto; border-radius:6px; box-shadow:0 2px 6px rgba(0,0,0,0.08);"/>
+  </div>
+  <div style="flex:1; min-width:260px; text-align:center;">
+    <h4 style="margin-bottom:6px;">Classification</h4>
+    <img src="assets/showcase/classification_2.png" alt="Classification example 2" style="max-width:100%; height:auto; border-radius:6px; box-shadow:0 2px 6px rgba(0,0,0,0.08);"/>
+  </div>
+</div>
+
+
+<!-- Segmentation row: two images side-by-side -->
+<div style="height:18px"></div>
+<div style="display:flex; gap:16px; flex-wrap:wrap; align-items:flex-start;">
+  <div style="flex:1; min-width:260px; text-align:center;">
+    <h4 style="margin-bottom:6px;">Segmentation — Ground Truth</h4>
+    <img src="assets/showcase/segmentation_1.png" alt="Segmentation sample 1" style="max-width:100%; height:auto; border-radius:6px; box-shadow:0 2px 6px rgba(0,0,0,0.08);"/>
+  </div>
+  <div style="flex:1; min-width:260px; text-align:center;">
+    <h4 style="margin-bottom:6px;">Segmentation — Prediction</h4>
+    <img src="assets/showcase/segmentation_2.png" alt="Segmentation sample 2" style="max-width:100%; height:auto; border-radius:6px; box-shadow:0 2px 6px rgba(0,0,0,0.08);"/>
+  </div>
+</div>
+
+
 ## Citation
 
 ```bibtex
@@ -156,3 +187,4 @@ Designed for RTX 4050 (6GB VRAM):
 - **[Project Structure](project_structure.md)** - Overview of codebase organization
 - **Configuration Files** - See `configs/` directory for all model, dataset, and training configs
 - **[Model Rationale](model_rationale.md)** - Design choices behind MLGCN and PointViG
+
